@@ -1,0 +1,15 @@
+SET client_encoding TO 'UTF8';
+SET search_path TO web_chat;
+\copy users            FROM 'data/users.csv'            WITH (FORMAT csv, HEADER true)
+\copy chat             FROM 'data/chat.csv'             WITH (FORMAT csv, HEADER true)
+\copy chat_role        FROM 'data/chat_role.csv'        WITH (FORMAT csv, HEADER true)
+\copy permission       FROM 'data/permission.csv'       WITH (FORMAT csv, HEADER true)
+\copy chat_participant FROM 'data/chat_participant.csv' WITH (FORMAT csv, HEADER true)
+\copy chat_restriction FROM 'data/chat_restriction.csv' WITH (FORMAT csv, HEADER true)
+\copy chat_admin_action FROM 'data/chat_admin_action.csv' WITH (FORMAT csv, HEADER true)
+\copy notification     FROM 'data/notification.csv'     WITH (FORMAT csv, HEADER true)
+\copy message          FROM 'data/message.csv'          WITH (FORMAT csv, HEADER true)
+\copy message_read     FROM 'data/message_read.csv'     WITH (FORMAT csv, HEADER true)
+\copy message_edit_history FROM 'data/message_edit_history.csv' WITH (FORMAT csv, HEADER true)
+\copy message_attachment FROM 'data/message_attachment.csv' WITH (FORMAT csv, HEADER true)
+\copy user_block       FROM 'data/user_block.csv'       WITH (FORMAT csv, HEADER true)
