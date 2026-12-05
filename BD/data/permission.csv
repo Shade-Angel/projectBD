@@ -1,0 +1,9 @@
+id,role_id,permission_name
+383cb5a1-1aeb-46a4-8dc7-002d465e2d42,b2a87a06-8ff6-4c8d-91da-771e9fcdc09e,mute_member
+00ef9bdb-a58d-4cd9-b285-55d36c0594f4,b2a87a06-8ff6-4c8d-91da-771e9fcdc09e,ban_member
+d6715a0d-cf24-43c4-b8fc-5ff33780c32d,b2a87a06-8ff6-4c8d-91da-771e9fcdc09e,grant_admin
+c18b694a-749c-4e4b-a2c9-d9dc56543eb7,bd278437-a894-4bb0-975d-760a71326e31,mute_member
+014f34ed-7fd1-4dbd-bdfa-fb9eeb3c665d,bd278437-a894-4bb0-975d-760a71326e31,ban_member
+1bfa966c-be1d-47c7-aa85-468339d35f11,bd278437-a894-4bb0-975d-760a71326e31,grant_admin
+50106652-7400-46f1-92a9-0d14af6b5a67,024b4933-2acd-4e68-8809-6cd90aa3c2b0,mute_member
+a2255c20-0760-4dbc-ad11-7d3bb51ef755,024b4933-2acd-4e68-8809-6cd90aa3c2b0,ban_member
