@@ -28,7 +28,7 @@ SELECT
 FROM chat_restriction cr
 JOIN users u ON cr.target_user_id = u.id
 JOIN chat c ON cr.chat_id = c.id
-WHERE cr.expires_at IS NULL OR cr.expires_at > CURRENT_TIMESTAMP;
+WHERE cr.revoked_at IS NULL AND (cr.expires_at IS NULL OR cr.expires_at > CURRENT_TIMESTAMP);
 
 
 
@@ -40,13 +40,17 @@ SELECT
     u.id,
     u.username,
     u.last_seen,
-    COUNT(DISTINCT chat_p.chat_id) AS count_chat,
-    COUNT(m.id)
-FROM users u
-LEFT JOIN chat_participant chat_p ON u.id = chat_p.user_id AND chat_p.left_at IS NULL
-LEFT JOIN message m ON m.sender_id = u.id AND m.deleted_at IS NULL
-GROUP BY u.id, u.username, u.last_seen;
-
+    (
+        SELECT COUNT(*) 
+        FROM chat_participant cp 
+        WHERE cp.user_id = u.id AND cp.left_at IS NULL
+    ),
+    (
+        SELECT COUNT(*)
+        FROM message m 
+        WHERE m.sender_id = u.id AND m.deleted_at IS NULL
+    ) as count_message
+FROM users u;
 
 
 DROP VIEW IF EXISTS in_the_chat;
